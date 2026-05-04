@@ -1,0 +1,28 @@
+target: all
+
+server:
+  http_listen_port: 3200
+
+distributor:
+  receivers:
+    zipkin:
+
+ingester:
+  lifecycler:
+    ring:
+      kvstore:
+        store: inmemory
+      replication_factor: 1
+
+storage:
+  trace:
+    backend: local
+    wal:
+      path: /tmp/wal
+    local:
+      path: /tmp/blocks
+
+compactor:
+  ring:
+    kvstore:
+      store: inmemory
